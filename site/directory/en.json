@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "updated": "2026-11-03",
+  "updated": "2026-11-28",
   "entries": [
     {
       "url": "https://www.youtube.com/user/scishowkids",
@@ -1003,6 +1003,23 @@
       "note": "Building tools, huts and kilns from scratch, with no talking.",
       "added": "2026-11-03",
       "channelId": "UCAL3JXZSzSm8AlZyD3nQdBA"
+    },
+    {
+      "url": "https://www.youtube.com/@PeeksAdventures",
+      "name": "Peek's Adventures",
+      "kind": "channel",
+      "channelId": "UC4qy4sL_qxFyA-eOW2vFAYg",
+      "ages": [
+        "2-4",
+        "5-7"
+      ],
+      "topics": [
+        "Stories",
+        "Reading & language",
+        "Feelings & social skills"
+      ],
+      "note": "Children can listen to an animal story, spot the hidden mouse on each page and talk with a grown-up about kindness or courage.",
+      "added": "2026-11-28"
     }
   ]
 }
