@@ -974,7 +974,10 @@ class PlayerActivity : ComponentActivity() {
             player?.let { exo ->
                 exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon()
                     .clearOverridesOfType(androidx.media3.common.C.TRACK_TYPE_AUDIO)
-                    .clearOverridesOfType(androidx.media3.common.C.TRACK_TYPE_TEXT).build()
+                    .clearOverridesOfType(androidx.media3.common.C.TRACK_TYPE_TEXT)
+                    // A live stream's quality pick is a size cap on the HLS
+                    // variants (see selectQuality); it must not shrink the next video.
+                    .clearVideoSizeConstraints().build()
             }
             // Per-item stats/drain: the 5-second tick reads these fields, so a
             // cross-channel queue charges and credits each video correctly.
@@ -1742,7 +1745,7 @@ class PlayerActivity : ComponentActivity() {
         val exo = player ?: return
         val builder = exo.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_TEXT, !captionsOn)
-        if (currentPageUrl?.let(io.pickwick.app.data.SmbPaths::isNetwork) == true) {
+        if (currentPageUrl?.let(io.pickwick.app.data.SmbPaths::isNetwork) == true || currentPlayback?.live == true) {
             builder.clearOverridesOfType(androidx.media3.common.C.TRACK_TYPE_TEXT)
             if (captionsOn) embeddedText.getOrNull(selectedSubtitleTrack.intValue)?.let {
                 builder.setOverrideForType(it.override)
@@ -1763,8 +1766,12 @@ class PlayerActivity : ComponentActivity() {
     private fun updateEmbeddedTracks(tracks: androidx.media3.common.Tracks) {
         val exo = player ?: return
         val pb = currentPlayback ?: return
-        if (!io.pickwick.app.data.SmbPaths.isNetwork(pb.videoUrl) ||
-            pb.videoUrl != currentPageUrl || exo.currentMediaItem?.localConfiguration?.uri.toString() != pb.videoUrl) return
+        if (exo.currentMediaItem?.localConfiguration?.uri.toString() != pb.videoUrl) return
+        if (pb.live) {
+            updateLiveTracks(tracks, pb)
+            return
+        }
+        if (!io.pickwick.app.data.SmbPaths.isNetwork(pb.videoUrl) || pb.videoUrl != currentPageUrl) return
         embeddedAudio = embeddedTracks(tracks, androidx.media3.common.C.TRACK_TYPE_AUDIO)
         embeddedText = embeddedTracks(tracks, androidx.media3.common.C.TRACK_TYPE_TEXT)
         selectedAudioTrack.intValue = embeddedAudio.indexOfFirst { it.selected }.coerceAtLeast(0)
@@ -1778,6 +1785,47 @@ class PlayerActivity : ComponentActivity() {
             audioTracks = embeddedAudio.map { YouTubeRepository.AudioTrack("", it.language, it.name, false) },
             subtitles = currentSubtitles
         )
+    }
+
+    /**
+     * A live stream arrives as one HLS master playlist, so its heights and any
+     * caption tracks are only known once ExoPlayer has read it — the extractor
+     * gives us neither. The variants become the quality picker (every option
+     * points at the same playlist; selectQuality caps the size instead of
+     * swapping URLs) and in-stream captions become the subtitle list.
+     */
+    private fun updateLiveTracks(tracks: androidx.media3.common.Tracks, pb: YouTubeRepository.Playback) {
+        val exo = player ?: return
+        val video = tracks.groups.filter { it.type == androidx.media3.common.C.TRACK_TYPE_VIDEO }
+        val heights = video.flatMap { g ->
+            (0 until g.length).filter { g.isTrackSupported(it) }.map { g.getTrackFormat(it).height }
+        }.filter { it > 0 }.distinct().sortedDescending()
+        val playing = video.firstNotNullOfOrNull { g ->
+            (0 until g.length).firstOrNull { g.isTrackSelected(it) }?.let { g.getTrackFormat(it).height }
+        }?.takeIf { it > 0 } ?: pb.videoHeight
+        embeddedText = embeddedTracks(tracks, androidx.media3.common.C.TRACK_TYPE_TEXT)
+        selectedSubtitleTrack.intValue = embeddedText.indexOfFirst { it.selected }
+        currentSubtitles = embeddedText.map {
+            YouTubeRepository.Subtitle("", it.mimeType, it.language, it.name, false)
+        }
+        val next = pb.copy(
+            // A single variant leaves nothing to choose; the picker shows just its height.
+            videoOptions = if (heights.size > 1) heights.map { YouTubeRepository.VideoOption(it, pb.videoUrl) } else emptyList(),
+            videoHeight = playing,
+            subtitles = currentSubtitles
+        )
+        if (next == pb) return
+        currentPlayback = next
+        playbackState.value = next
+        // The kid's sticky choice, applied once the variants are known.
+        if (pb.videoOptions.isEmpty() && next.videoOptions.isNotEmpty()) applyLiveQualityCap(exo)
+    }
+
+    private fun applyLiveQualityCap(exo: ExoPlayer) {
+        val cap = qualityPref.intValue.takeIf { it > 0 } ?: io.pickwick.app.data.QualityTargets.playbackMaxHeight
+        exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon().apply {
+            if (cap != null) setMaxVideoSize(Int.MAX_VALUE, cap) else clearVideoSizeConstraints()
+        }.build()
     }
 
     /**
@@ -1795,6 +1843,11 @@ class PlayerActivity : ComponentActivity() {
             ?: pb.videoOptions.lastOrNull()
         val label = pick?.height ?: pb.videoHeight
         notice.value = Notice(if (pref == 0) "Quality: Auto (${label}p)" else "Quality: ${label}p")
+        if (pb.live) {
+            // One playlist, many variants: cap the size and let HLS switch in place.
+            player?.let(::applyLiveQualityCap)
+            return
+        }
         if (pick == null || pick.url == pb.videoUrl) return
         val next = pb.copy(videoUrl = pick.url, videoHeight = pick.height)
         currentPlayback = next
