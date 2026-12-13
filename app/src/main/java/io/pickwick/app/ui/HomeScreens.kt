@@ -79,9 +79,39 @@ private fun KeepWatchingRow(
     }
 }
 
-/** Streams on air now. They leave their channels for this, on every device. */
+/**
+ * Streams on air now. They leave their channels for this, on every device.
+ * Holding one goes straight to Report: a live tile has nothing else to offer
+ * (no saving, no download, no progress), and before this the row had no menu
+ * at all, so a stream a parent didn't want had no way into the review queue.
+ */
 @Composable
-private fun LiveRow(videos: List<VideoItem>, onPlay: (VideoItem) -> Unit) {
+private fun LiveRow(
+    videos: List<VideoItem>,
+    onPlay: (VideoItem) -> Unit,
+    onReport: ((VideoItem) -> Unit)?
+) {
+    // Asked twice on purpose, as in the grid: a report hides the stream until a parent rules on it.
+    var reportFor by remember { mutableStateOf<VideoItem?>(null) }
+    reportFor?.let { item ->
+        AlertDialog(
+            onDismissRequest = { reportFor = null },
+            shape = androidx.compose.ui.graphics.RectangleShape,
+            title = { Text("Report this video?") },
+            text = {
+                Text(
+                    "It will be hidden until a grown-up decides whether it's okay.",
+                    modifier = Modifier.ignoreSelectUntilRelease()
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { onReport?.invoke(item); reportFor = null }) { Text("Report") }
+            },
+            dismissButton = {
+                TextButton(onClick = { reportFor = null }) { Text("Cancel") }
+            }
+        )
+    }
     androidx.compose.foundation.lazy.LazyRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
@@ -90,7 +120,10 @@ private fun LiveRow(videos: List<VideoItem>, onPlay: (VideoItem) -> Unit) {
         items(videos.size, key = { videos[it].video.url }) { i ->
             Box(Modifier.width(240.dp)) {
                 VideoTile(
-                    videos[i], null, onPlay, null,
+                    videos[i], null, onPlay,
+                    onOpenMenu = if (onReport != null && videos[i].video.videoId?.length == 11) {
+                        { reportFor = it }
+                    } else null,
                     downloadPending = emptySet(), downloaded = emptySet(),
                     showDownloadStatus = false
                 )
@@ -105,6 +138,7 @@ internal fun ChannelGrid(
     newBadges: Set<String> = emptySet(),
     keepWatching: List<VideoItem> = emptyList(),
     liveVideos: List<VideoItem> = emptyList(),
+    onReportLive: ((VideoItem) -> Unit)? = null,
     onPlay: (VideoItem) -> Unit = {},
     onDismissKeepWatching: (VideoItem) -> Unit = {},
     onOpen: (Source) -> Unit,
@@ -165,7 +199,7 @@ internal fun ChannelGrid(
                 )
             }
             item(key = "live-row", span = { GridItemSpan(maxLineSpan) }) {
-                LiveRow(liveVideos, onPlay)
+                LiveRow(liveVideos, onPlay, onReportLive)
             }
         }
         // First tile: Surprise — same size and shape as a channel tile.
@@ -470,6 +504,7 @@ internal fun HomeRows(
     podcastCovers: Map<String, String?> = emptyMap(),
     onOpenPodcast: (PodcastFeed) -> Unit = {},
     liveVideos: List<VideoItem> = emptyList(),
+    onReportLive: ((VideoItem) -> Unit)? = null,
     onPlayLive: (VideoItem) -> Unit = {},
     hasWatchLater: Boolean = false,
     onOpenWatchLater: () -> Unit = {},
@@ -557,7 +592,7 @@ internal fun HomeRows(
                 CompositionLocalProvider(
                     androidx.compose.foundation.gestures.LocalBringIntoViewSpec provides homeRowPivot()
                 ) {
-                    LiveRow(liveVideos, onPlayLive)
+                    LiveRow(liveVideos, onPlayLive, onReportLive)
                 }
             }
         }
