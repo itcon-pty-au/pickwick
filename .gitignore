@@ -11,3 +11,4 @@ local.properties
 # Release signing material never belongs in the repo (see app/build.gradle.kts).
 *.jks
 *.keystore
+.kotlin/
