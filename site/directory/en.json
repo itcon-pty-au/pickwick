@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "updated": "2026-11-28",
+  "updated": "2026-12-28",
   "entries": [
     {
       "url": "https://www.youtube.com/user/scishowkids",
@@ -1020,6 +1020,22 @@
       ],
       "note": "Children can listen to an animal story, spot the hidden mouse on each page and talk with a grown-up about kindness or courage.",
       "added": "2026-11-28"
+    },
+    {
+      "url": "https://www.youtube.com/@botflixkids",
+      "name": "Botflix Kids",
+      "kind": "channel",
+      "channelId": "UC77wMXykXU6bM1YJBa1DZLg",
+      "ages": [
+        "2-4"
+      ],
+      "topics": [
+        "Stories",
+        "Preschool",
+        "Music"
+      ],
+      "note": "From Botflix, our AI-made Bot Babies stories follow four little robots and Quacky the duck as they learn colors and take turns.",
+      "added": "2026-12-28"
     }
   ]
 }
