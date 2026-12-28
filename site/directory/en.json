@@ -1026,7 +1026,9 @@
       "name": "Botflix Kids",
       "kind": "channel",
       "channelId": "UC77wMXykXU6bM1YJBa1DZLg",
-      "ages": [],
+      "ages": [
+        "2-4"
+      ],
       "topics": [
         "Stories",
         "Preschool",
