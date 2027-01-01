@@ -1026,9 +1026,17 @@
       "name": "Bluey - Official Channel",
       "kind": "channel",
       "channelId": "UCVzLLZkDuFGAE2BGdBuBNBg",
-      "ages": [],
-      "topics": [],
-      "note": "",
+      "ages": [
+        "2-4",
+        "5-7",
+        "8-10"
+      ],
+      "topics": [
+        "Cartoons & shows",
+        "Feelings & social skills",
+        "Stories"
+      ],
+      "note": "Bluey and Bingo turn everyday family life into imaginative games, modelling kindness, sharing and big feelings along the way.",
       "added": "2027-01-01"
     }
   ]
