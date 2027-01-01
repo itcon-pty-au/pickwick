@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "updated": "2026-11-28",
+  "updated": "2027-01-01",
   "entries": [
     {
       "url": "https://www.youtube.com/user/scishowkids",
@@ -1020,6 +1020,16 @@
       ],
       "note": "Children can listen to an animal story, spot the hidden mouse on each page and talk with a grown-up about kindness or courage.",
       "added": "2026-11-28"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCq4qiifOaFGW3a2oljSfxUg",
+      "name": "Half-Asleep Chris",
+      "kind": "channel",
+      "channelId": "UCq4qiifOaFGW3a2oljSfxUg",
+      "ages": [],
+      "topics": [],
+      "note": "",
+      "added": "2027-01-01"
     }
   ]
 }
