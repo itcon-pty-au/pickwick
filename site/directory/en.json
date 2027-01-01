@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "updated": "2026-11-28",
+  "updated": "2027-01-01",
   "entries": [
     {
       "url": "https://www.youtube.com/user/scishowkids",
@@ -1020,6 +1020,16 @@
       ],
       "note": "Children can listen to an animal story, spot the hidden mouse on each page and talk with a grown-up about kindness or courage.",
       "added": "2026-11-28"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UC-rfs5xdEsCOVCC5D3YZ4lw",
+      "name": "Dr. Engine",
+      "kind": "channel",
+      "channelId": "UC-rfs5xdEsCOVCC5D3YZ4lw",
+      "ages": [],
+      "topics": [],
+      "note": "",
+      "added": "2027-01-01"
     }
   ]
 }
