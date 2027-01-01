@@ -1026,9 +1026,17 @@
       "name": "Half-Asleep Chris",
       "kind": "channel",
       "channelId": "UCq4qiifOaFGW3a2oljSfxUg",
-      "ages": [],
-      "topics": [],
-      "note": "",
+      "ages": [
+        "11+",
+        "5-7",
+        "8-10"
+      ],
+      "topics": [
+        "Crafts & making",
+        "Nature & animals",
+        "Engineering & tech"
+      ],
+      "note": "A friendly maker builds giant LEGO and cardboard creations for his cats, sparking ideas about design, building and caring for pets.",
       "added": "2027-01-01"
     }
   ]
