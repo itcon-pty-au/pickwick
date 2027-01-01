@@ -1026,9 +1026,17 @@
       "name": "Brick Experiment Channel",
       "kind": "channel",
       "channelId": "UClsFdM0HzTdF1JYoraQ0aUw",
-      "ages": [],
-      "topics": [],
-      "note": "",
+      "ages": [
+        "11+",
+        "5-7",
+        "8-10"
+      ],
+      "topics": [
+        "Engineering & tech",
+        "Science",
+        "Crafts & making"
+      ],
+      "note": "Lego machines get built and put to the test — walkers, submarines and engines show how gears, traction and torque really work.",
       "added": "2027-01-01"
     }
   ]
