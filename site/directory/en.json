@@ -1026,9 +1026,16 @@
       "name": "SpitBrix",
       "kind": "channel",
       "channelId": "UC_WXkNIJ2ncLIsAk_ltbvjA",
-      "ages": [],
-      "topics": [],
-      "note": "",
+      "ages": [
+        "11+",
+        "8-10"
+      ],
+      "topics": [
+        "Engineering & tech",
+        "Crafts & making",
+        "History"
+      ],
+      "note": "A LEGO fan channel digging into set design, hidden details and building history — fun for kids who love bricks and how they're made.",
       "added": "2027-01-01"
     }
   ]
