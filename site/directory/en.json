@@ -1,6 +1,6 @@
 {
   "language": "en",
-  "updated": "2026-11-28",
+  "updated": "2027-01-01",
   "entries": [
     {
       "url": "https://www.youtube.com/user/scishowkids",
@@ -1020,6 +1020,24 @@
       ],
       "note": "Children can listen to an animal story, spot the hidden mouse on each page and talk with a grown-up about kindness or courage.",
       "added": "2026-11-28"
+    },
+    {
+      "url": "https://www.youtube.com/channel/UCVzLLZkDuFGAE2BGdBuBNBg",
+      "name": "Bluey - Official Channel",
+      "kind": "channel",
+      "channelId": "UCVzLLZkDuFGAE2BGdBuBNBg",
+      "ages": [
+        "2-4",
+        "5-7",
+        "8-10"
+      ],
+      "topics": [
+        "Cartoons & shows",
+        "Feelings & social skills",
+        "Stories"
+      ],
+      "note": "Bluey and Bingo turn everyday family life into imaginative games, modelling kindness, sharing and big feelings along the way.",
+      "added": "2027-01-01"
     }
   ]
 }
